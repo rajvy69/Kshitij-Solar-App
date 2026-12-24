@@ -42,20 +42,20 @@ button{background:#F9A825;color:#fff;border:0;padding:12px 16px;border-radius:12
 <button id="switchBtn" onclick="switchRole()" style="display:none;width:auto;margin:0 0 0 auto;background:#fff;color:#E65100;padding:9px 13px">⇄ Switch</button>
 <button onclick="goHome()" style="width:auto;margin:0;background:#fff;color:#E65100;padding:9px 13px">🏠</button></header>
 
-<div id="dash" style="padding:12px">
+<div id="dash" style="padding:12px"><h3 id="dashTitle">Dashboard</h3>
 <div class="dgrid">
 <div class="dcard" style="background:linear-gradient(135deg,#42A5F5,#1565C0)" onclick="workTab='All';render();showScr('clients')"><div class="dnum" id="dTotal">0</div><div class="dlab">👥 Total Clients</div></div>
 <div class="dcard" style="background:linear-gradient(135deg,#FFA726,#E65100)" onclick="workTab='All';render();showScr('work')"><div class="dnum" id="dRun">0</div><div class="dlab">🛠️ Site Running</div></div>
 <div class="dcard" style="background:linear-gradient(135deg,#66BB6A,#2E7D32)" onclick="workTab='Project Closed';render();showScr('work')"><div class="dnum" id="dClosed">0</div><div class="dlab">✅ Project Closed</div></div>
-<div class="dcard" style="background:linear-gradient(135deg,#AB47BC,#6A1B9A)" onclick="showScr('clients')"><div class="dnum" id="dPay">₹0</div><div class="dlab">💰 Payment Baki</div></div>
+<div class="dcard" id="payCard" style="background:linear-gradient(135deg,#AB47BC,#6A1B9A)" onclick="showScr('clients')"><div class="dnum" id="dPay">₹0</div><div class="dlab">💰 Payment Baki</div></div>
 </div>
 <div class="pipe" id="dPipe"></div>
 <div class="attn" id="dAttn"></div>
 <div class="dgrid" style="margin-top:10px">
-<button onclick="showScr('add')">➕ Add Client</button>
+<button id="btnAdd" onclick="showScr('add')">➕ Add Client</button>
 <button class="ghost" onclick="showScr('clients')">🔍 Search</button>
-<button class="ghost" onclick="showScr('more')">⚙️ Masters</button>
-<button class="ghost" onclick="exportExcel()">📥 Excel</button>
+<button class="ghost" id="btnMaster" onclick="showScr('more')">⚙️ Masters</button>
+<button class="ghost" id="btnExcel" onclick="exportExcel()">📥 Excel</button>
 </div></div>
 
 <div class="card scr" data-scr="add" id="addCard"><h3>➕ Add / Edit Client</h3>
@@ -95,7 +95,7 @@ button{background:#F9A825;color:#fff;border:0;padding:12px 16px;border-radius:12
 <div class="row"><input id="masterVal" placeholder="New value"><button onclick="addMasterItem()">➕ Add</button></div>
 <div id="masterList"></div></div>
 
-<div class="card scr" data-scr="more"><h3>📥 Excel / Backup</h3>
+<div class="card scr" data-scr="more" id="excelCard"><h3>📥 Excel / Backup</h3>
 <button onclick="exportExcel()">Export Excel</button>
 <input type="file" id="imp" accept=".xlsx,.xls" onchange="importExcel(event)">
 <button class="ghost" onclick="location.reload()">🔄 Refresh / Sync</button>
@@ -104,10 +104,10 @@ button{background:#F9A825;color:#fff;border:0;padding:12px 16px;border-radius:12
 
 <div id="bnav">
 <button onclick="goHome()">🏠<br>Home</button>
-<button onclick="showScr('clients')">👥<br>Clients</button>
-<button class="plus" onclick="showScr('add')">+</button>
+<button id="navClients" onclick="showScr('clients')">👥<br>Clients</button>
+<button class="plus" id="navAdd" onclick="showScr('add')">+</button>
 <button onclick="showScr('work')">🛠️<br>Work</button>
-<button onclick="showScr('more')">☰<br>More</button></div>
+<button id="navMore" onclick="showScr('more')">☰<br>More</button></div>
 
 <script>
 const $=id=>document.getElementById(id), v=id=>$(id).value.trim();
@@ -142,8 +142,17 @@ function switchRole(){if(!realAdmin&&session.role!='Admin')return;
 function start(){if(!session)return;$('login').style.display='none';
  $('who').textContent=session.name+' • '+session.role;
  $('switchBtn').style.display=(realAdmin||session.role=='Admin')?'block':'none';
- $('masterCard').style.display=session.role=='Admin'?'':'none';
- fillMasters();render();showScr('home')}
+ fillMasters();applyRole();render();showScr('home')}
+function applyRole(){let r=session.role,isAdmin=r=='Admin',isTeam=r=='Team';
+ $('payCard').style.display=isTeam?'none':'';
+ $('btnAdd').style.display=isTeam?'none':'';
+ $('btnMaster').style.display=isAdmin?'':'none';
+ $('btnExcel').style.display=isTeam?'none':'';
+ $('navClients').style.display=isTeam?'none':'';
+ $('navAdd').style.display=isTeam?'none':'';
+ $('navMore').style.display=isTeam?'none':'';
+ ['fPrice','fSubsidy'].forEach(id=>{$(id).readOnly=!isAdmin;$(id).style.background=isAdmin?'':'#f5f5f5'});
+ $('dashTitle').textContent=isAdmin?'👑 Admin Dashboard':r=='Office'?'🗂️ Office Dashboard':'🛠️ Mera Kaam: '+session.name}
 function goHome(){workTab='All';render();showScr('home')}
 function visible(l){return !session||session.role!='Team'||(l.team||'').toLowerCase()==session.name.toLowerCase()}
 function opts(id,a){$(id).innerHTML=a.map(x=>`<option>${x}</option>`).join('')}
@@ -163,20 +172,24 @@ function editMasterItem(i){let t=v('masterType'),x=v('mName'+i),old=masters[t][i
 function deleteMasterItem(i){let t=v('masterType');if(!confirm('Delete '+masters[t][i]+'?'))return;masters[t].splice(i,1);
  if(t=='docs')leads.forEach(l=>{let nd={};Object.keys(l.docs||{}).forEach(k=>{let x=+k;if(x<i)nd[x]=l.docs[k];else if(x>i)nd[x-1]=l.docs[k]});l.docs=nd});
  save();fillMasters();render();alert('Deleted')}
-function saveClient(){let acc=v('fAccount'),name=v('fName');if(!acc||!name)return alert('Account Number aur Name zaroori hai');
+function saveClient(){if(session.role=='Team')return alert('Team client add nahi kar sakta');
+ let acc=v('fAccount'),name=v('fName');if(!acc||!name)return alert('Account Number aur Name zaroori hai');
  let docs={};document.querySelectorAll('.docChk').forEach(c=>docs[c.dataset.idx]=c.checked);
+ let old=leads.find(x=>x.account==acc);
  let l={account:acc,meter:v('fMeter'),sanction:v('fSanction'),name,mobile:v('fMobile'),village:v('fVillage'),
  interest:v('fInterest'),status:v('fStatus'),panel:v('fPanel'),watt:v('fWatt'),size:v('fSize'),panelQty:v('fPanelQty'),
  inverter:v('fInv'),invType:v('fInvType'),invCap:v('fInvCap'),struct:v('fStruct'),panelSerial:v('fPanelSerial'),
- invSerial:v('fInvSerial'),panelWarranty:v('fPanelWarranty'),invWarranty:v('fInvWarranty'),price:v('fPrice'),
- subsidy:v('fSubsidy'),advance:v('fAdvance'),pay:v('fPay'),follow:v('fFollow'),install:v('fInstall'),
+ invSerial:v('fInvSerial'),panelWarranty:v('fPanelWarranty'),invWarranty:v('fInvWarranty'),
+ price:session.role=='Admin'?v('fPrice'):(old?old.price:''),subsidy:session.role=='Admin'?v('fSubsidy'):(old?old.subsidy:''),
+ advance:v('fAdvance'),pay:v('fPay'),follow:v('fFollow'),install:v('fInstall'),
  workStatus:v('fWorkStatus'),team:v('fTeam'),remark:v('fRemark'),docs};
  let i=leads.findIndex(x=>x.account==acc);
  if(i>=0){l.history=leads[i].history||[];leads[i]=l;alert('Client updated')}else{l.history=[];leads.unshift(l);alert('Client added')}
  save();render();showScr('clients')}
 function clearForm(){document.querySelectorAll('#addCard input,#addCard textarea').forEach(x=>x.value='');
  document.querySelectorAll('.docChk').forEach(c=>c.checked=false)}
-function editLead(i){let l=leads[i];showScr('add');
+function editLead(i){if(session.role=='Team')return alert('Team edit nahi kar sakta');
+ let l=leads[i];showScr('add');
  const map={fAccount:'account',fMeter:'meter',fSanction:'sanction',fName:'name',fMobile:'mobile',fVillage:'village',
  fPanelQty:'panelQty',fInvCap:'invCap',fPanelSerial:'panelSerial',fInvSerial:'invSerial',fPanelWarranty:'panelWarranty',
  fInvWarranty:'invWarranty',fPrice:'price',fSubsidy:'subsidy',fAdvance:'advance',fFollow:'follow',fInstall:'install',fTeam:'team',fRemark:'remark'};
@@ -202,16 +215,16 @@ function render(){let q=($('q')?v('q'):'').toLowerCase();
  .filter(({l})=>workTab=='All'||l.workStatus==workTab)
  .filter(({l})=>!q||JSON.stringify(l).toLowerCase().includes(q))
  .map(({l,i})=>{let bal=(+l.price||0)-(+l.subsidy||0)-(+l.advance||0);
-  let dc=Object.values(l.docs||{}).filter(Boolean).length;
+  let dc=Object.values(l.docs||{}).filter(Boolean).length,isTeam=session&&session.role=='Team';
   return `<div class="card" style="margin:10px 0;${l.workStatus=='On Hold'?'border-left:6px solid #E53935':''}">
   <b>${l.name}</b> <span class="badge">${l.workStatus||'Lead Received'}</span>
   <div class="small">A/c: ${l.account} | ${l.mobile||''} | ${l.village||''}<br>
   ${l.size||''} ${l.panel||''} ${l.watt||''} | ${l.inverter||''}<br>
-  ${session&&session.role=='Team'?'':'Price ₹'+(l.price||0)+' | Balance ₹'+bal+'<br>'}
+  ${isTeam?'':'Price ₹'+(l.price||0)+' | Balance ₹'+bal+'<br>'}
   Docs: ${dc}/${masters.docs.length} | Team: ${l.team||'-'} | Follow-up: ${l.follow||'-'}</div>
   <select onchange="updateWork(${i},this)">${WORK_STATUS.map(s=>`<option ${s==l.workStatus?'selected':''}>${s}</option>`).join('')}</select>
-  <div class="row"><button class="ghost" onclick="editLead(${i})">✏️ Edit</button>
-  <button class="ghost" onclick="quotation(${i})">🧾 Quotation</button></div>
+  ${isTeam?'':`<div class="row"><button class="ghost" onclick="editLead(${i})">✏️ Edit</button>
+  <button class="ghost" onclick="quotation(${i})">🧾 Quotation</button></div>`}
   <div class="row"><button class="ghost" onclick="location.href='tel:${l.mobile||''}'">📞 Call</button>
   <button class="ghost" onclick="window.open('https://wa.me/91${l.mobile||''}')">WhatsApp</button></div>
   ${session&&session.role=='Admin'?`<button style="background:#fff;color:#E53935;border:1.5px solid #E53935" onclick="delLead(${i})">Delete</button>`:''}
@@ -229,10 +242,16 @@ function refreshDash(){let vis=leads.filter(visible);
  let fu=vis.filter(l=>l.follow&&l.follow<=today&&l.workStatus!='Project Closed').length;
  let hold=vis.filter(l=>l.workStatus=='On Hold').length;
  $('dAttn').innerHTML=`🔴 Dhyan Do<br><span onclick="showScr('clients')">📞 Follow-up due: <b>${fu}</b></span> &nbsp; <span onclick="workTab='On Hold';render();showScr('work')">⏸️ On Hold: <b>${hold}</b></span>`}
-function showScr(s){$('dash').style.display=s=='home'?'block':'none';
- document.querySelectorAll('.scr').forEach(c=>c.style.display=c.dataset.scr.split(' ').includes(s)?'block':'none');
+function showScr(s){if(session&&session.role=='Team'&&['add','clients','more'].includes(s))s='work';
+ $('dash').style.display=s=='home'?'block':'none';
+ document.querySelectorAll('.scr').forEach(c=>{
+  let show=c.dataset.scr.split(' ').includes(s);
+  if(c.id=='masterCard'&&(!session||session.role!='Admin'))show=false;
+  if(c.id=='excelCard'&&session&&session.role=='Team')show=false;
+  c.style.display=show?'block':'none'});
  if(s=='home')refreshDash();window.scrollTo(0,0)}
-function exportExcel(){let vis=leads.filter(visible).map(l=>({...l,history:JSON.stringify(l.history||[]),docs:JSON.stringify(l.docs||{})}));
+function exportExcel(){if(session&&session.role=='Team')return alert('Team ko Excel allowed nahi');
+ let vis=leads.filter(visible).map(l=>({...l,history:JSON.stringify(l.history||[]),docs:JSON.stringify(l.docs||{})}));
  let ws=XLSX.utils.json_to_sheet(vis);let wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Clients');
  XLSX.writeFile(wb,'Kshitij-Solar-Clients.xlsx')}
 function importExcel(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();
