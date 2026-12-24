@@ -1,239 +1,219 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KSHITIJ SOLAR - Lucknow</title>
-<script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kshitij Solar CRM</title>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:'Segoe UI',system-ui,sans-serif;background:#FFF8E1;color:#1A1A1A;padding-bottom:90px}
-.topbar{background:#D50000;color:#fff;display:flex;align-items:center;gap:10px;padding:12px;position:sticky;top:0;z-index:20;box-shadow:0 4px 14px rgba(0,0,0,.2)}
-.topTitle{flex:1;line-height:1.2}.topTitle b{font-size:16px;letter-spacing:.5px;display:block}.topTitle span{font-size:11px;opacity:.9}
-.modeBtn{background:#FFD600;color:#000;font-size:12px;font-weight:800;padding:6px 10px;border-radius:999px}
-.switchBtn{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.5);padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700;width:auto;margin:0}
-.followTop{background:linear-gradient(90deg,#FFF3C4,#FFE082);margin:14px;border-radius:18px;padding:16px;border:1px solid #FFD54F}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:6px 14px}.stat{background:#fff;border-radius:18px;padding:16px;box-shadow:0 8px 20px rgba(0,0,0,.07);border-top:4px solid #FF6D00}.stat:nth-child(2){border-top-color:#D500A5}.stat:nth-child(3){border-top-color:#00A651}.stat:nth-child(4){border-top-color:#E53935}.stat small{color:#777;font-weight:600}.stat b{font-size:26px;display:block;margin:6px 0 2px}.stat span{font-size:12px;color:#888}
-.card{background:#fff;border-radius:20px;padding:20px 16px;margin:16px 14px;box-shadow:0 10px 24px rgba(0,0,0,.07);border:1px solid #FFF3C4}.card h3{margin:0 0 12px}
-input,select,textarea{width:100%;padding:12px;border:1.5px solid #FFE082;border-radius:13px;margin:7px 0;font-size:14px;background:#FFFEF5;outline:none}
-button{width:100%;padding:13px;border:none;border-radius:13px;background:linear-gradient(90deg,#D500A5,#FF6D00);color:#fff;font-weight:800;font-size:14px;cursor:pointer;margin:5px 0}
-button.ghost{background:#fff;color:#D500A5;border:1.5px solid #D500A5}
-.lead{background:#fff;border-radius:18px;padding:16px;margin:12px 14px;box-shadow:0 6px 16px rgba(0,0,0,.06)}
-.pill{display:inline-block;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;background:#FFF3C4;margin:3px 3px 0 0}
-.row{display:flex;gap:10px}.row>*{flex:1}
-.chk{display:flex;gap:8px;align-items:center;background:#FFFEF5;border:1px solid #FFE082;border-radius:12px;padding:10px;margin:5px 0;font-size:13px;font-weight:600}.chk input{width:18px;margin:0}
-.bottom{position:fixed;bottom:12px;left:12px;right:12px;background:#fff;border-radius:20px;display:flex;justify-content:space-around;padding:12px 6px;box-shadow:0 10px 30px rgba(0,0,0,.14);z-index:20}.bottom div{font-size:12px;font-weight:700;text-align:center;color:#888;cursor:pointer}.bottom div.on{color:#D500A5}
-.popup{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:100;display:flex;align-items:flex-end;justify-content:center}.popupBox{background:#fff;width:100%;max-width:480px;border-radius:22px 22px 0 0;padding:20px}
-#loginPage{position:fixed;inset:0;background:#FFF8E1;z-index:100;overflow:auto}
-.timeline{border-left:3px solid #FF6D00;padding-left:12px;margin:10px 0 0 6px}.timeline div{margin:8px 0;font-size:13px}
-.histBox{background:#FFFEF5;border:1px solid #FFE082;border-radius:12px;padding:10px;margin-top:10px}
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#FFF8E1;padding-bottom:90px;color:#263238}
+header{background:#1B5E20;color:#fff;padding:14px;display:flex;gap:12px;align-items:center;position:sticky;top:0;z-index:50}
+header img{width:46px;height:46px;object-fit:contain;background:#fff;border-radius:12px;padding:4px}
+.card{background:#fff;margin:12px;padding:16px;border-radius:18px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1.5px solid #ddd;border-radius:12px;font-size:15px}
+button{background:#F9A825;color:#fff;border:0;padding:12px 16px;border-radius:12px;font-weight:700;cursor:pointer;width:100%;margin:6px 0}
+.ghost{background:#fff;color:#1B5E20;border:1.5px solid #1B5E20}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.chk{display:block;padding:7px 0}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dcard{background:#fff;border-radius:16px;padding:16px;box-shadow:0 4px 14px rgba(0,0,0,.08);text-align:center}
+.dnum{font-size:26px;font-weight:800;color:#1B5E20}.dlab{font-size:12px;opacity:.7}
+.pipe,.attn{background:#fff;border-radius:16px;padding:14px;box-shadow:0 4px 14px rgba(0,0,0,.08);text-align:center;font-weight:700;margin-top:10px;line-height:1.8}
+#bnav{position:fixed;left:0;right:0;bottom:0;background:#fff;display:flex;justify-content:space-around;align-items:center;padding:8px 4px;box-shadow:0 -4px 18px rgba(0,0,0,.14);z-index:99}
+#bnav button{background:none;color:#263238;width:auto;flex:1;margin:0;font-size:12px}
+#bnav .plus{flex:0 0 58px;width:58px;height:58px;border-radius:50%;background:#F9A825;color:#fff;font-size:30px;margin-top:-28px;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.badge{display:inline-block;background:#E8F5E9;color:#1B5E20;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700}
+.small{font-size:13px;opacity:.8;line-height:1.6}
+#login{position:fixed;inset:0;background:#FFF8E1;z-index:200;display:flex;align-items:center;justify-content:center;padding:20px}
+.tab{display:inline-block;width:auto;padding:9px 14px;margin:4px;background:#eee;color:#333}
+.tab.on{background:#1B5E20;color:#fff}
 </style></head><body>
 
-<div id="loginPage">
-<div style="text-align:center;padding:28px 16px 8px"><div style="font-size:44px">☀️</div>
-<h2 style="margin:10px 0 2px;font-size:22px">KSHITIJ SOLAR</h2>
-<p style="color:#666;margin:0;font-size:13px">Infrastructure & Housing | Lucknow</p>
-<p style="color:#D500A5;font-weight:700;font-size:12px;margin:6px 0 0">Solar Energy For Better Tomorrow</p></div>
-<div class="card"><h3 style="text-align:center">Choose Your Role</h3>
-<button id="btnAdmin" onclick="pickRole('Admin')">👑 ADMIN - Full Control</button>
-<button id="btnOffice" class="ghost" onclick="pickRole('Office')">🏢 OFFICE - Office Staff</button>
-<button id="btnTeam" class="ghost" onclick="pickRole('Team')">👥 TEAM - Field Team</button>
-<div id="adminOnly"><input id="uPass" type="password" placeholder="Enter Admin Password"></div>
-<div id="officeOnly" style="display:none"><input id="uOfficePass" type="password" placeholder="Enter Office Password"></div>
-<div id="teamOnly" style="display:none"><input id="uTeam" placeholder="Team Name - e.g. Lucknow Team"><select id="uRole"><option>Team Head</option><option>Sales</option></select></div>
-<button onclick="doLogin()">Login to App →</button></div></div>
+<div id="login"><div class="card" style="width:100%;max-width:380px;text-align:center">
+<img src="logo.jpg" style="width:90px;height:90px;object-fit:contain" onerror="this.outerHTML='<div style=font-size:52px>☀️</div>'">
+<h2>Kshitij Solar</h2>
+<select id="role"><option>Admin</option><option>Office</option><option>Team</option></select>
+<input id="userName" placeholder="Your Name (Team ke liye zaroori)">
+<input id="pin" type="password" inputmode="numeric" placeholder="PIN (Admin 1234 / Office 2222)">
+<button onclick="doLogin()">Login</button></div></div>
 
-<header class="topbar"><div style="font-size:28px">☀️</div>
-<div class="topTitle"><b>KSHITIJ SOLAR</b><span>Infrastructure & Housing | Lucknow</span></div>
-<span id="modeLabel" class="modeBtn">Field</span><button class="switchBtn" onclick="openSwitch()">Switch</button></header>
+<header><img src="logo.jpg" onerror="this.outerHTML='<div style=font-size:30px>☀️</div>'">
+<div><b>Kshitij Solar CRM</b><div id="who" class="small" style="color:#fff"></div></div></header>
 
-<div id="switchPopup" class="popup" style="display:none"><div class="popupBox"><h3>Switch View To</h3>
-<button onclick="setMode('Field')">👷 Field Team View</button>
-<button class="ghost" onclick="setMode('Office')">🏢 Office / Admin View</button>
-<button class="ghost" onclick="setMode('Team')">👥 Team View</button>
-<button class="ghost" onclick="closeSwitch()">Cancel</button>
-<button class="ghost" onclick="logout()" style="color:#E53935;border-color:#E53935">🚪 Logout</button></div></div>
+<div id="dash" style="padding:12px">
+<div class="dgrid">
+<div class="dcard"><div class="dnum" id="dTotal">0</div><div class="dlab">Total Clients</div></div>
+<div class="dcard"><div class="dnum" id="dRun">0</div><div class="dlab">Site Running</div></div>
+<div class="dcard"><div class="dnum" id="dClosed">0</div><div class="dlab">Project Closed</div></div>
+<div class="dcard"><div class="dnum" id="dPay">₹0</div><div class="dlab">Payment Baki</div></div>
+</div><div class="pipe" id="dPipe"></div><div class="attn" id="dAttn"></div></div>
 
-<div class="followTop" id="followTop"></div>
-<div class="stats">
-<div class="stat"><small>Total Clients</small><b id="c1">0</b><span>Visible to you</span></div>
-<div class="stat"><small>New Leads</small><b id="c2">0</b><span>Need follow-up</span></div>
-<div class="stat"><small>Installation Running</small><b id="c3">0</b><span>Team on site</span></div>
-<div class="stat"><small>Project Closed</small><b id="c4">0</b><span>Completed</span></div></div>
+<div class="card scr" data-scr="add" id="addCard"><h3>➕ Add / Edit Client</h3>
+<div class="row"><input id="fAccount" placeholder="Account Number *"><input id="fMeter" placeholder="Meter No"></div>
+<div class="row"><input id="fName" placeholder="Customer Name *"><input id="fMobile" placeholder="Mobile"></div>
+<div class="row"><input id="fVillage" placeholder="Village / City"><input id="fSanction" placeholder="Sanction Load"></div>
+<div class="row"><select id="fInterest"></select><select id="fStatus"><option>New</option><option>Interested</option><option>Survey Done</option><option>Order Confirmed</option><option>Not Interested</option></select></div>
+<div class="row"><select id="fPanel"></select><select id="fWatt"></select></div>
+<div class="row"><select id="fSize"></select><input id="fPanelQty" type="number" placeholder="Panel Qty"></div>
+<div class="row"><select id="fInv"></select><select id="fInvType"></select></div>
+<div class="row"><input id="fInvCap" placeholder="Inverter Capacity"><select id="fStruct"></select></div>
+<div class="row"><input id="fPanelSerial" placeholder="Panel Serial Nos"><input id="fInvSerial" placeholder="Inverter Serial"></div>
+<div class="row"><input id="fPanelWarranty" placeholder="Panel Warranty"><input id="fInvWarranty" placeholder="Inverter Warranty"></div>
+<div class="row"><input id="fPrice" type="number" placeholder="Total Price"><input id="fSubsidy" type="number" placeholder="Subsidy"></div>
+<div class="row"><input id="fAdvance" type="number" placeholder="Advance / Paid"><select id="fPay"><option>Pending</option><option>Part Paid</option><option>Full Paid</option></select></div>
+<label class="small">Follow-up Date</label><input id="fFollow" type="date">
+<label class="small">Installation Date</label><input id="fInstall" type="date">
+<select id="fWorkStatus"></select>
+<input id="fTeam" placeholder="Allotted Team Name">
+<textarea id="fRemark" placeholder="Remark"></textarea>
+<h4>📄 Documents</h4><div id="docChecks"></div>
+<button onclick="saveClient()">💾 Save Client</button>
+<button class="ghost" onclick="clearForm()">Clear Form</button></div>
 
-<div class="card"><h3>⚡ Automation Centre</h3>
-<div id="alerts" style="font-size:14px;line-height:1.8"></div>
-<button onclick="exportSync()">📤 Export Sync File</button>
-<input type="file" id="syncFile" accept=".json">
-<button class="ghost" onclick="importSync()">📥 Import & Auto-Merge Sync</button>
-<button class="ghost" onclick="autoBackup()">💾 Download Full Backup</button>
-<p id="syncMsg" style="font-size:13px;color:green"></p></div>
+<div class="card scr" data-scr="clients work"><h3>👥 Clients / Work</h3>
+<input id="q" placeholder="Search Account / Name / Mobile / Village" oninput="render()">
+<div id="tabs"></div><div id="list"></div></div>
 
-<div class="card"><h3>🤝 Client Meeting Mode</h3>
-<div class="row"><input id="mBill" type="number" placeholder="Monthly Bill ₹"><input id="mKw" type="number" step="0.1" placeholder="Plant kW"></div>
-<div class="row"><input id="mRate" type="number" placeholder="Rate per kW ₹" value="60000"><input id="mSub" type="number" placeholder="Subsidy ₹" value="78000"></div>
-<button onclick="meetingCalc()">Calculate Saving</button><div id="mOut" style="font-size:14px;line-height:1.7"></div></div>
+<div class="card scr" data-scr="more" id="masterCard"><h3>⚙️ Master Manager</h3>
+<select id="masterType" onchange="renderMasterList()">
+<option value="panels">Panel Brands</option><option value="inverters">Inverter Brands</option>
+<option value="structures">Structure Types</option><option value="docs">Documents</option>
+<option value="watts">Panel Watt</option><option value="sizes">System Size</option>
+<option value="invTypes">Inverter Type</option><option value="interests">Interest Type</option></select>
+<div class="row"><input id="masterVal" placeholder="New value"><button onclick="addMasterItem()">➕ Add</button></div>
+<div id="masterList"></div></div>
 
-<div class="card" id="masterCard"><h3>⚙️ Master Settings <span style="font-size:12px;color:#888">(Admin Only)</span></h3>
-<select id="masterType"><option value="panels">Panel Brands</option><option value="inverters">Inverter Brands</option><option value="structures">Structure Types</option><option value="docs">Document Types</option></select>
-<input id="masterVal" placeholder="Type new value e.g. UTL, Livguard, PAN Card">
-<div class="row"><button onclick="addMaster()">➕ Add</button><button class="ghost" onclick="delMaster()">🗑️ Delete</button></div>
-<div id="masterList" style="font-size:13px;margin-top:8px"></div></div>
+<div class="card scr" data-scr="more"><h3>📥 Excel / Backup</h3>
+<button onclick="exportExcel()">Export Excel</button>
+<input type="file" id="imp" accept=".xlsx,.xls" onchange="importExcel(event)">
+<button class="ghost" onclick="location.reload()">🔄 Refresh / Sync</button>
+<button class="ghost" onclick="localStorage.removeItem('k_session');location.reload()">Logout</button></div>
 
-<div class="card" id="excelCard"><h3>📥 Import / Export Excel</h3>
-<input type="file" id="excelFile" accept=".xlsx,.xls,.csv">
-<button onclick="importExcel()">📥 Import Excel</button>
-<button class="ghost" onclick="exportExcel()">📤 Export to Excel</button>
-<p id="impMsg" style="font-size:13px;color:green"></p></div>
-
-<div class="card" id="addCard"><h3>➕ Add New Client</h3>
-<input id="fAccount" placeholder="Electricity Account Number * (Unique ID)">
-<div class="row"><input id="fMeter" placeholder="Meter Number"><input id="fSanction" placeholder="Sanctioned Load"></div>
-<div class="row"><input id="fName" placeholder="Customer Name *"><input id="fMobile" placeholder="Mobile *"></div>
-<input id="fVillage" placeholder="Village / City / Address">
-<div class="row"><select id="fInterest"><option>Rooftop Solar</option><option>Ground Mount</option><option>Commercial</option><option>Water Pump</option></select>
-<select id="fStatus"><option>New</option><option>Contacted</option><option>Follow-up</option><option>Site Visit</option><option>Quotation</option><option>Installed</option><option>Lost</option></select></div>
-<h3 style="margin:14px 0 6px">☀️ Solar System Details</h3>
-<div class="row"><select id="fPanel"></select><select id="fWatt"><option>540 Watt</option><option>545 Watt</option><option>550 Watt</option><option>580 Watt</option><option>600 Watt</option></select></div>
-<div class="row"><select id="fSize"><option>1 kW</option><option>2 kW</option><option>3 kW</option><option>5 kW</option><option>10 kW</option><option>15 kW</option><option>20 kW</option></select><select id="fInv"></select></div>
-<div class="row"><select id="fInvType"><option>On-Grid</option><option>Off-Grid</option><option>Hybrid</option></select><select id="fStruct"></select></div>
-<div class="row"><input id="fPanelQty" placeholder="No. of Panels"><input id="fPanelWarranty" placeholder="Panel Warranty e.g. 25 Years"></div>
-<input id="fPanelSerial" placeholder="Panel Serial Numbers">
-<div class="row"><input id="fInvCap" placeholder="Inverter Capacity e.g. 5 kW"><input id="fInvModel" placeholder="Inverter Model"></div>
-<div class="row"><input id="fInvSerial" placeholder="Inverter Serial Number"><input id="fInvWarranty" placeholder="Inverter Warranty e.g. 10 Years"></div>
-<h3 style="margin:14px 0 6px">💰 Price & Payment</h3>
-<div class="row"><input id="fPrice" type="number" placeholder="Price ₹"><input id="fSubsidy" type="number" placeholder="Subsidy ₹"></div>
-<div class="row"><input id="fAdvance" type="number" placeholder="Advance ₹"><select id="fPay"><option>Pending</option><option>Partial</option><option>Full Paid</option></select></div>
-<div class="row"><input id="fFollow" type="date"><input id="fInstall" type="date"></div>
-<textarea id="fRemark" placeholder="Remark / Follow-up Note"></textarea>
-<h3 style="margin:12px 0 6px">📄 Documents For Subsidy</h3><div id="docChecks"></div>
-<h3 style="margin:12px 0 6px">🔧 Work Status</h3><select id="fWorkStatus"></select>
-<button onclick="addLead()">✅ Save Client</button></div>
-
-<div class="card"><h3>🔍 Search Client</h3>
-<input id="search" placeholder="Search by Electricity Account No. / Name / Mobile" oninput="render()"></div>
-<div id="list"></div>
-
-<div class="bottom"><div class="on" onclick="window.scrollTo({top:0,behavior:'smooth'})">🏠<br>Home</div>
-<div onclick="document.getElementById('search').focus();document.getElementById('search').scrollIntoView()">🔍<br>Search</div>
-<div onclick="document.getElementById('addCard').scrollIntoView()">➕<br>Add</div>
-<div onclick="exportExcel()">📤<br>Excel</div></div>
+<div id="bnav">
+<button onclick="showScr('home')">🏠<br>Home</button>
+<button onclick="showScr('clients')">👥<br>Clients</button>
+<button class="plus" onclick="showScr('add')">+</button>
+<button onclick="showScr('work')">🛠️<br>Work</button>
+<button onclick="showScr('more')">☰<br>More</button></div>
 
 <script>
+const $=id=>document.getElementById(id), v=id=>$(id).value.trim();
+const WORK_STATUS=["Lead Received","Survey Pending","Survey Done","Material Dispatched","Structure Fitted","Panels Installed","Wiring Done","Inverter Installed","Net-Meter Pending","Commissioning Done","On Hold","Project Closed"];
 let leads=JSON.parse(localStorage.getItem('k_leads')||'[]');
-let masters=JSON.parse(localStorage.getItem('k_masters')||'{"panels":["Waaree","Adani","Vikram Solar","Tata Power Solar","Goldi Solar","Saatvik","Other"],"inverters":["Growatt","Sungrow","GoodWe","Fronius","Havells","Polycab","Other"],"structures":["GI Structure","Aluminium","Elevated","Ground Mount","Shed / Tin Roof"],"docs":["Aadhaar Card","Electricity Bill","Bank Passbook / Cancelled Cheque","Roof / Site Photo"]}');
-let user=JSON.parse(localStorage.getItem('k_user')||'null');
-let mode=localStorage.getItem('k_mode')||'Field';let curRole='Admin';
-const WORK_STATUS=["Lead Received","Call Done","Site Visit Scheduled","Team Reached Location","Site Visit Completed","Survey Report Submitted","Quotation Sent","Quotation Approved","Advance Received","Documents Collected","DISCOM Application Done","Net-Metering Approved","Material Dispatched","Installation Team Reached Location","Material Unloaded","Structure Fitted","Panels Installed","Inverter Installed","Earthing Done","Wiring Completed","Testing Done","Installation Completed","Inspection Done","Net Meter Installed","System Commissioned / ON","Subsidy Applied","Subsidy Received","Balance Payment Received","Project Closed","AMC / Service Due","Work On Hold"];
-const $=id=>document.getElementById(id);const v=id=>$(id).value.trim();
-function pickRole(r){curRole=r;$('btnAdmin').className=r=='Admin'?'':'ghost';$('btnOffice').className=r=='Office'?'':'ghost';$('btnTeam').className=r=='Team'?'':'ghost';$('adminOnly').style.display=r=='Admin'?'block':'none';$('officeOnly').style.display=r=='Office'?'block':'none';$('teamOnly').style.display=r=='Team'?'block':'none';}
-function doLogin(){
- if(curRole=='Admin'){if(v('uPass')!=='kshitij123')return alert('Wrong Admin Password');user={name:'Raj',role:'Admin',team:'Lucknow Team'};}
- else if(curRole=='Office'){if(v('uOfficePass')!=='office123')return alert('Wrong Office Password');user={name:'Office Staff',role:'Office',team:'Lucknow Team'};}
- else{let t=v('uTeam');if(!t)return alert('Enter Team Name');user={name:t,role:$('uRole').value,team:t};}
- localStorage.setItem('k_user',JSON.stringify(user));location.reload();}
-function logout(){localStorage.removeItem('k_user');location.reload();}
-function openSwitch(){$('switchPopup').style.display='flex';}
-function closeSwitch(){$('switchPopup').style.display='none';}
-function setMode(m){mode=m;localStorage.setItem('k_mode',m);$('modeLabel').innerText=m;closeSwitch();render();}
-if(user)$('loginPage').style.display='none';$('modeLabel').innerText=mode;
-function visible(l){if(!user)return false;if(mode=='Office'&&user.role=='Admin')return true;if(mode=='Team')return l.team==user.team;if(mode=='Field')return l.owner==user.name;if(user.role=='Admin'||user.role=='Office')return true;if(user.role=='Team Head')return l.team==user.team;return l.owner==user.name;}
-function save(){localStorage.setItem('k_leads',JSON.stringify(leads));localStorage.setItem('k_masters',JSON.stringify(masters));render();}
-function fillMasters(){
- $('fPanel').innerHTML=masters.panels.map(x=>`<option>${x}</option>`).join('');
- $('fInv').innerHTML=masters.inverters.map(x=>`<option>${x}</option>`).join('');
- $('fStruct').innerHTML=masters.structures.map(x=>`<option>${x}</option>`).join('');
- $('docChecks').innerHTML=masters.docs.map((d,i)=>`<label class="chk"><input type="checkbox" class="docChk" data-idx="${i}"> ${d}</label>`).join('');
- $('fWorkStatus').innerHTML=WORK_STATUS.map(s=>`<option>${s}</option>`).join('');
- let t=$('masterType').value;$('masterList').innerHTML='<b>Current:</b> '+masters[t].join(' • ');}
-function addMaster(){let t=$('masterType').value,x=v('masterVal');if(!x)return alert('Type value');if(!masters[t].includes(x))masters[t].push(x);$('masterVal').value='';save();fillMasters();}
-function delMaster(){let t=$('masterType').value,x=v('masterVal');masters[t]=masters[t].filter(y=>y!==x);$('masterVal').value='';save();fillMasters();}
-$('masterType').onchange=fillMasters;
-function addLead(){
- let acc=v('fAccount'),n=v('fName'),m=v('fMobile');
- if(!acc||!n||!m)return alert('Account Number, Name & Mobile required');
- let price=+v('fPrice')||0,adv=+v('fAdvance')||0,docs={};
- document.querySelectorAll('.docChk').forEach(c=>docs[c.dataset.idx]=c.checked);
- let ws=$('fWorkStatus').value;
- let obj={account:acc,meter:v('fMeter'),sanction:v('fSanction'),name:n,mobile:m,village:v('fVillage'),interest:$('fInterest').value,status:$('fStatus').value,panel:$('fPanel').value,watt:$('fWatt').value,panelQty:v('fPanelQty'),panelSerial:v('fPanelSerial'),panelWarranty:v('fPanelWarranty'),size:$('fSize').value,inverter:$('fInv').value,invCap:v('fInvCap'),invModel:v('fInvModel'),invSerial:v('fInvSerial'),invWarranty:v('fInvWarranty'),invType:$('fInvType').value,struct:$('fStruct').value,price:price,subsidy:+v('fSubsidy')||0,advance:adv,balance:price-adv,pay:$('fPay').value,follow:$('fFollow').value,install:$('fInstall').value,remark:v('fRemark'),docs:docs,owner:user.name,team:user.team,workStatus:ws};
- let ex=leads.findIndex(x=>x.account==acc);
- if(ex>=0){obj.history=leads[ex].history||[];if(leads[ex].workStatus!==ws)obj.history.push({status:ws,time:new Date().toLocaleString('en-IN'),by:user.name,remark:obj.remark});leads[ex]={...leads[ex],...obj};}
- else{obj.history=[{status:ws,time:new Date().toLocaleString('en-IN'),by:user.name,remark:'Client added'}];leads.unshift(obj);}
- save();alert('Saved. Account No. '+acc);}
-function updateWork(i){let s=$('ws'+i).value,r=v('wr'+i);leads[i].workStatus=s;leads[i].history=leads[i].history||[];leads[i].history.push({status:s,time:new Date().toLocaleString('en-IN'),by:user.name,remark:r});save();alert('Status history saved');}
-function del(i){if(user.role=='Sales')return alert('Only Admin / Team Head can delete');if(confirm('Delete this client?')){leads.splice(i,1);save();}}
-function toggleDoc(i,k){leads[i].docs=leads[i].docs||{};leads[i].docs[k]=!leads[i].docs[k];save();}
-function meetingCalc(){let bill=+v('mBill')||0,kw=+v('mKw')||0,rate=+v('mRate')||0,sub=+v('mSub')||0;let total=kw*rate,pay=Math.max(total-sub,0),yr=bill*12*0.85;
- $('mOut').innerHTML=`<br><b>Plant Cost:</b> ₹${total.toLocaleString('en-IN')}<br><b>Subsidy:</b> ₹${sub.toLocaleString('en-IN')}<br><b>Customer Payable:</b> ₹${pay.toLocaleString('en-IN')}<br><b>Yearly Saving:</b> ₹${Math.round(yr).toLocaleString('en-IN')}<br><b>Payback:</b> ${yr?(pay/yr).toFixed(1):'-'} years<br><b>25 Year Saving:</b> ₹${Math.round(yr*25).toLocaleString('en-IN')}`;}
-function downloadFile(name,text,type){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type}));a.download=name;a.click();}
-function exportSync(){downloadFile('Kshitij-Sync-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({leads:leads,masters:masters,by:user.name,time:new Date().toLocaleString('en-IN')}),'application/json');}
-function autoBackup(){downloadFile('Kshitij-Backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({leads:leads,masters:masters}),'application/json');localStorage.setItem('k_lastBackup',new Date().toISOString().slice(0,10));render();}
-function importSync(){
- let f=$('syncFile').files[0];if(!f)return alert('Select sync file');
- let r=new FileReader();r.onload=e=>{
-  let data=JSON.parse(e.target.result);let added=0,updated=0;
-  (data.leads||[]).forEach(nl=>{
-   let ex=leads.findIndex(x=>nl.account&&x.account==nl.account);
-   if(ex<0){leads.unshift(nl);added++;}
-   else{let merged=[...(leads[ex].history||[])];
-    (nl.history||[]).forEach(h=>{if(!merged.some(x=>x.status==h.status&&x.time==h.time))merged.push(h);});
-    leads[ex]={...leads[ex],...nl,history:merged};updated++;}});
-  save();$('syncMsg').innerText='✅ Auto-merge done. New: '+added+', Updated: '+updated;
- };r.readAsText(f);}
-function renderAlerts(){
- let vis=leads.filter(visible);let today=new Date().toISOString().slice(0,10);
- let follow=vis.filter(x=>x.follow&&x.follow<=today&&x.workStatus!='Project Closed');
- let pay=vis.filter(x=>(x.balance||0)>0&&x.workStatus=='Installation Completed');
- let hold=vis.filter(x=>x.workStatus=='Work On Hold');
- let docs=vis.filter(x=>masters.docs.some((d,i)=>!(x.docs||{})[i]));
- let last=localStorage.getItem('k_lastBackup');
- $('alerts').innerHTML=`📞 Follow-up due: <b>${follow.length}</b><br>💰 Payment pending after installation: <b>${pay.length}</b><br>⏸️ Work on hold: <b>${hold.length}</b><br>📄 Documents incomplete: <b>${docs.length}</b><br>💾 Last backup: <b>${last||'Never'}</b>${last!==today?' <span style="color:#E53935">• Backup due today</span>':''}`;}
-function makeQuote(i){let l=leads[i];let {jsPDF}=window.jspdf;let d=new jsPDF();
- d.setFontSize(20);d.setTextColor(213,0,0);d.text("KSHITIJ SOLAR",20,20);
- d.setFontSize(11);d.setTextColor(0,0,0);d.text("Infrastructure & Housing | Lucknow",20,28);d.text("Solar Energy For Better Tomorrow",20,34);d.line(20,38,190,38);
- d.setFontSize(14);d.text("QUOTATION",20,48);d.setFontSize(12);
- d.text("Customer: "+(l.name||''),20,60);d.text("Electricity A/c: "+(l.account||''),20,68);d.text("Mobile: "+(l.mobile||''),20,76);d.text("Village / City: "+(l.village||''),20,84);
- d.text("System Size: "+(l.size||''),20,96);d.text("Panel: "+(l.panel||'')+" "+(l.watt||'')+" x "+(l.panelQty||''),20,104);d.text("Inverter: "+(l.inverter||'')+" "+(l.invCap||'')+" "+(l.invType||''),20,112);d.text("Structure: "+(l.struct||''),20,120);
- d.setFontSize(13);d.text("Total Price: Rs. "+(l.price||0),20,134);d.text("Subsidy: Rs. "+(l.subsidy||0),20,142);d.text("Advance Paid: Rs. "+(l.advance||0),20,150);d.text("Balance: Rs. "+(l.balance||0),20,158);
- d.setFontSize(10);d.setTextColor(100,100,100);d.text("Quotation valid for 7 days. Subsidy as per MNRE guidelines.",20,176);
- d.save("Quotation-"+l.name+".pdf");}
-function render(){
- let q=($('search').value||'').toLowerCase();let vis=leads.filter(visible);
- let isOffice=(mode=='Office'&&user&&user.role=='Admin');
- $('masterCard').style.display=isOffice?'block':'none';$('excelCard').style.display=isOffice?'block':'none';
- $('c1').innerText=vis.length;$('c2').innerText=vis.filter(x=>x.status=='New').length;
- $('c3').innerText=vis.filter(x=>['Installation Team Reached Location','Structure Fitted','Panels Installed','Inverter Installed'].includes(x.workStatus)).length;
- $('c4').innerText=vis.filter(x=>x.workStatus=='Project Closed').length;
- let today=new Date().toISOString().slice(0,10);let todays=vis.filter(x=>x.follow==today);
- $('followTop').innerHTML=todays.length?`<b>📞 Today's Follow-up: ${todays.length}</b><br><span style="font-size:13px;color:#555">${todays.map(x=>x.name+' ('+x.mobile+')').join(' • ')}</span>`:`<b>📞 Today's Follow-up: 0</b><br><span style="font-size:13px;color:#555">No follow-up today.</span>`;
- renderAlerts();
- let html='';
- vis.forEach(l=>{
-  if(q&&!(l.name+l.mobile+l.village+(l.account||'')).toLowerCase().includes(q))return;
-  let i=leads.indexOf(l);let docs=l.docs||{};
-  let docHtml=masters.docs.map((dn,di)=>`<label style="font-size:13px"><input type="checkbox" ${docs[di]?'checked':''} onchange="toggleDoc(${i},'${di}')"> ${dn}</label> `).join('');
-  html+=`<div class="lead"><b>${l.name}</b> <span class="pill">${l.workStatus||l.status}</span><span class="pill">${l.size||''} ${l.panel||''}</span><br>
-  <span style="color:#666">🔌 A/c: <b>${l.account||'-'}</b> • Meter: ${l.meter||'-'}<br>📞 ${l.mobile} • 📍 ${l.village||''}</span><br>
-  <span style="font-size:13px">☀️ Panel: ${l.panel||'-'} ${l.watt||''} x ${l.panelQty||'-'} • Warranty: ${l.panelWarranty||'-'}<br>Panel Serial: ${l.panelSerial||'-'}<br>
-  Inverter: ${l.inverter||'-'} ${l.invCap||''} ${l.invModel||''} ${l.invType||''} • Warranty: ${l.invWarranty||'-'}<br>Inverter Serial: ${l.invSerial||'-'}<br>Structure: ${l.struct||'-'}</span><br>
-  <span style="font-size:13px">💰 Price ₹${l.price||0} • Adv ₹${l.advance||0} • Bal ₹${l.balance||0} • Subsidy ₹${l.subsidy||0}</span><br>
-  <span style="font-size:13px">👤 ${l.owner||''} • Team: ${l.team||''} • Follow: ${l.follow||'-'}<br>📝 ${l.remark||''}</span>
-  <div class="histBox"><b style="font-size:13px">📄 Documents</b><br>${docHtml}</div>
-  <div class="histBox"><b style="font-size:13px">🔧 Update Work Status</b>
-  <select id="ws${i}">${WORK_STATUS.map(s=>`<option ${s==l.workStatus?'selected':''}>${s}</option>`).join('')}</select>
-  <input id="wr${i}" placeholder="Remark / Hold Reason">
-  <button class="ghost" onclick="updateWork(${i})">Save Status + History</button>
-  <div class="timeline">${(l.history||[]).slice().reverse().map(h=>`<div><b>${h.status}</b><br><span style="color:#777">${h.time} • by ${h.by}${h.remark?' • '+h.remark:''}</span></div>`).join('')||'No history yet'}</div></div>
-  <div class="row" style="margin-top:10px"><a href="tel:${l.mobile}" style="flex:1;text-align:center;background:#00A651;color:#fff;padding:10px;border-radius:12px;text-decoration:none">📞 Call</a>
-  <a href="https://wa.me/91${l.mobile}" target="_blank" style="flex:1;text-align:center;background:#25D366;color:#fff;padding:10px;border-radius:12px;text-decoration:none">💬 WhatsApp</a>
-  <button style="flex:1;background:#fff;color:#E53935;border:1.5px solid #E53935" onclick="del(${i})">Delete</button></div>
-  <button class="ghost" onclick="makeQuote(${i})">📄 Download Quotation PDF</button></div>`;});
- $('list').innerHTML=html||'<p style="text-align:center;color:#888">No client found</p>';}
-function importExcel(){let f=$('excelFile').files[0];if(!f)return alert('Select Excel file first');
- let r=new FileReader();r.onload=e=>{let wb=XLSX.read(e.target.result,{type:'array'});let rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]);let cnt=0;
- rows.forEach(row=>{let acc=String(row.AccountNumber||row.Account||'').trim();let mob=String(row.Mobile||row.mobile||'').trim();if(!acc&&!mob)return;
- let price=+row.Price||0,adv=+row.Advance||0;
- let obj={account:acc,name:row.Name||'',mobile:mob,village:row.Village||'',status:row.Status||'New',workStatus:row.WorkStatus||'Lead Received',panel:row.PanelBrand||'',size:row.SystemSize||'',inverter:row.InverterBrand||'',price:price,subsidy:+row.Subsidy||0,advance:adv,balance:price-adv,follow:row.FollowupDate||'',remark:row.Remark||'',owner:row.Owner||user.name,team:row.Team||user.team,history:[{status:row.WorkStatus||'Lead Received',time:new Date().toLocaleString('en-IN'),by:user.name,remark:'Imported from Excel'}]};
- let ex=leads.findIndex(x=>acc&&x.account==acc);if(ex>=0)leads[ex]={...leads[ex],...obj,history:leads[ex].history};else leads.unshift(obj);cnt++;});
- save();$('impMsg').innerText='✅ Imported '+cnt+' clients!';};r.readAsArrayBuffer(f);}
+let masters=JSON.parse(localStorage.getItem('k_masters')||'{}');
+let session=JSON.parse(localStorage.getItem('k_session')||'null');
+let workTab='All';
+const DEF={panels:["Waaree","Adani","Vikram Solar","Tata Power Solar","Goldi Solar","Saatvik","Other"],
+inverters:["Growatt","Sungrow","GoodWe","Havells","Polycab","Other"],
+structures:["GI Structure","Aluminium","Elevated","Ground Mount","Shed / Tin Roof"],
+docs:["Aadhaar Card","PAN Card","Electricity Bill","Bank Passbook","Cancelled Cheque","Roof / Site Photo","Meter Photo","House Front Photo","Customer Agreement","Subsidy Application Form","Net-Metering Application","Feasibility Report","Installation Report","Commissioning Report","Warranty Card","Invoice / Bill"],
+watts:["540 Watt","545 Watt","550 Watt","580 Watt","600 Watt"],
+sizes:["1 kW","2 kW","3 kW","5 kW","10 kW","15 kW","20 kW"],
+invTypes:["On-Grid","Off-Grid","Hybrid"],interests:["Rooftop Solar","Ground Mount","Commercial","Water Pump"]};
+Object.keys(DEF).forEach(k=>{masters[k]=masters[k]||[];DEF[k].forEach(x=>{if(!masters[k].includes(x))masters[k].push(x)})});
+const FIELD={panels:'panel',inverters:'inverter',structures:'struct',watts:'watt',sizes:'size',invTypes:'invType',interests:'interest'};
+function save(){localStorage.setItem('k_leads',JSON.stringify(leads));localStorage.setItem('k_masters',JSON.stringify(masters))}
+function doLogin(){let r=v('role'),n=v('userName')||r,p=v('pin');
+ if(r=='Admin'&&p!='1234')return alert('Wrong Admin PIN');
+ if(r=='Office'&&p!='2222')return alert('Wrong Office PIN');
+ if(r=='Team'&&!v('userName'))return alert('Team name likho');
+ session={role:r,name:n};localStorage.setItem('k_session',JSON.stringify(session));start()}
+function start(){if(!session)return;$('login').style.display='none';$('who').textContent=session.name+' • '+session.role;
+ $('masterCard').style.display=session.role=='Admin'?'':'none';fillMasters();render();showScr('home')}
+function visible(l){return !session||session.role!='Team'||(l.team||'').toLowerCase()==session.name.toLowerCase()}
+function opts(id,a){$(id).innerHTML=a.map(x=>`<option>${x}</option>`).join('')}
+function fillMasters(){opts('fPanel',masters.panels);opts('fInv',masters.inverters);opts('fStruct',masters.structures);
+ opts('fWatt',masters.watts);opts('fSize',masters.sizes);opts('fInvType',masters.invTypes);opts('fInterest',masters.interests);
+ opts('fWorkStatus',WORK_STATUS);
+ $('docChecks').innerHTML=masters.docs.map((d,i)=>`<label class="chk"><input type="checkbox" class="docChk" data-idx="${i}" style="width:auto"> ${d}</label>`).join('');
+ renderMasterList()}
+function renderMasterList(){let t=v('masterType');
+ $('masterList').innerHTML=masters[t].map((d,i)=>`<div class="row" style="align-items:center">
+ <input id="mName${i}" value="${d}"><button class="ghost" style="flex:0 0 70px" onclick="editMasterItem(${i})">✏️ Edit</button>
+ <button style="flex:0 0 70px;background:#fff;color:#E53935;border:1.5px solid #E53935" onclick="deleteMasterItem(${i})">Delete</button></div>`).join('')}
+function addMasterItem(){let t=v('masterType'),x=v('masterVal');if(!x)return alert('Value likho');
+ if(masters[t].includes(x))return alert('Pehle se hai');masters[t].push(x);$('masterVal').value='';save();fillMasters();alert('Added')}
+function editMasterItem(i){let t=v('masterType'),x=v('mName'+i),old=masters[t][i];if(!x)return alert('Khali nahi ho sakta');
+ masters[t][i]=x;let f=FIELD[t];if(f)leads.forEach(l=>{if(l[f]==old)l[f]=x});save();fillMasters();render();alert('Updated')}
+function deleteMasterItem(i){let t=v('masterType');if(!confirm('Delete '+masters[t][i]+'?'))return;masters[t].splice(i,1);
+ if(t=='docs')leads.forEach(l=>{let nd={};Object.keys(l.docs||{}).forEach(k=>{let x=+k;if(x<i)nd[x]=l.docs[k];else if(x>i)nd[x-1]=l.docs[k]});l.docs=nd});
+ save();fillMasters();render();alert('Deleted')}
+function saveClient(){let acc=v('fAccount'),name=v('fName');if(!acc||!name)return alert('Account Number aur Name zaroori hai');
+ let docs={};document.querySelectorAll('.docChk').forEach(c=>docs[c.dataset.idx]=c.checked);
+ let l={account:acc,meter:v('fMeter'),sanction:v('fSanction'),name,mobile:v('fMobile'),village:v('fVillage'),
+ interest:v('fInterest'),status:v('fStatus'),panel:v('fPanel'),watt:v('fWatt'),size:v('fSize'),panelQty:v('fPanelQty'),
+ inverter:v('fInv'),invType:v('fInvType'),invCap:v('fInvCap'),struct:v('fStruct'),panelSerial:v('fPanelSerial'),
+ invSerial:v('fInvSerial'),panelWarranty:v('fPanelWarranty'),invWarranty:v('fInvWarranty'),price:v('fPrice'),
+ subsidy:v('fSubsidy'),advance:v('fAdvance'),pay:v('fPay'),follow:v('fFollow'),install:v('fInstall'),
+ workStatus:v('fWorkStatus'),team:v('fTeam'),remark:v('fRemark'),docs};
+ let i=leads.findIndex(x=>x.account==acc);
+ if(i>=0){l.history=leads[i].history||[];leads[i]=l;alert('Client updated')}else{l.history=[];leads.unshift(l);alert('Client added')}
+ save();render();showScr('clients')}
+function clearForm(){document.querySelectorAll('#addCard input,#addCard textarea').forEach(x=>x.value='');
+ document.querySelectorAll('.docChk').forEach(c=>c.checked=false)}
+function editLead(i){let l=leads[i];showScr('add');
+ const map={fAccount:'account',fMeter:'meter',fSanction:'sanction',fName:'name',fMobile:'mobile',fVillage:'village',
+ fPanelQty:'panelQty',fInvCap:'invCap',fPanelSerial:'panelSerial',fInvSerial:'invSerial',fPanelWarranty:'panelWarranty',
+ fInvWarranty:'invWarranty',fPrice:'price',fSubsidy:'subsidy',fAdvance:'advance',fFollow:'follow',fInstall:'install',fTeam:'team',fRemark:'remark'};
+ Object.keys(map).forEach(k=>$(k).value=l[map[k]]||'');
+ ['fInterest|interest','fStatus|status','fPanel|panel','fWatt|watt','fSize|size','fInv|inverter','fInvType|invType','fStruct|struct','fPay|pay','fWorkStatus|workStatus']
+ .forEach(s=>{let[a,b]=s.split('|');if(l[b])$(a).value=l[b]});
+ document.querySelectorAll('.docChk').forEach(c=>c.checked=!!(l.docs||{})[c.dataset.idx]);
+ alert('Edit mode: change karke Save dabao, Account Number same rakho')}
+function delLead(i){if(session.role!='Admin')return alert('Sirf Admin delete kar sakta hai');
+ if(confirm('Delete '+leads[i].name+'?')){leads.splice(i,1);save();render()}}
+function updateWork(i,sel){let l=leads[i];l.history=l.history||[];
+ l.history.push({status:sel.value,by:session.name,at:new Date().toLocaleString('en-IN')});
+ l.workStatus=sel.value;save();render();alert('Status updated: '+sel.value)}
+function quotation(i){let l=leads[i],bal=(+l.price||0)-(+l.subsidy||0)-(+l.advance||0);
+ let w=window.open('','_blank');w.document.write(`<h1>Kshitij Solar</h1><h3>Quotation</h3>
+ <p><b>${l.name}</b> | ${l.village||''} | ${l.mobile||''}</p>
+ <p>System: ${l.size} ${l.invType} | Panel: ${l.panel} ${l.watt} x ${l.panelQty||''} | Inverter: ${l.inverter} ${l.invCap||''}</p>
+ <p>Price: ₹${l.price||0}<br>Subsidy: ₹${l.subsidy||0}<br>Advance: ₹${l.advance||0}<br><b>Balance: ₹${bal}</b></p>
+ <script>print()<\/script>`)}
+function render(){let q=($('q')?v('q'):'').toLowerCase();
+ $('tabs').innerHTML=['All',...WORK_STATUS].map(s=>`<button class="tab ${workTab==s?'on':''}" onclick="workTab='${s}';render()">${s}</button>`).join('');
+ $('list').innerHTML=leads.map((l,i)=>({l,i})).filter(({l})=>visible(l))
+ .filter(({l})=>workTab=='All'||l.workStatus==workTab)
+ .filter(({l})=>!q||JSON.stringify(l).toLowerCase().includes(q))
+ .map(({l,i})=>{let bal=(+l.price||0)-(+l.subsidy||0)-(+l.advance||0);
+  let dc=Object.values(l.docs||{}).filter(Boolean).length;
+  return `<div class="card" style="margin:10px 0;${l.workStatus=='On Hold'?'border-left:6px solid #E53935':''}">
+  <b>${l.name}</b> <span class="badge">${l.workStatus||'Lead Received'}</span>
+  <div class="small">A/c: ${l.account} | ${l.mobile||''} | ${l.village||''}<br>
+  ${l.size||''} ${l.panel||''} ${l.watt||''} | ${l.inverter||''}<br>
+  ${session.role=='Team'?'':'Price ₹'+(l.price||0)+' | Balance ₹'+bal+'<br>'}
+  Docs: ${dc}/${masters.docs.length} | Team: ${l.team||'-'} | Follow-up: ${l.follow||'-'}</div>
+  <select onchange="updateWork(${i},this)">${WORK_STATUS.map(s=>`<option ${s==l.workStatus?'selected':''}>${s}</option>`).join('')}</select>
+  <div class="row"><button class="ghost" onclick="editLead(${i})">✏️ Edit</button>
+  <button class="ghost" onclick="quotation(${i})">🧾 Quotation</button></div>
+  <div class="row"><button class="ghost" onclick="location.href='tel:${l.mobile||''}'">📞 Call</button>
+  <button class="ghost" onclick="window.open('https://wa.me/91${l.mobile||''}')">WhatsApp</button></div>
+  ${session.role=='Admin'?`<button style="background:#fff;color:#E53935;border:1.5px solid #E53935" onclick="delLead(${i})">Delete</button>`:''}
+  <div class="small">${(l.history||[]).slice(-3).map(h=>h.at+' • '+h.status+' • '+h.by).join('<br>')}</div></div>`}).join('')
+  ||'<p class="small">Koi client nahi mila</p>';refreshDash()}
+function refreshDash(){let vis=leads.filter(visible);
+ let run=vis.filter(l=>l.workStatus&&!['Lead Received','Project Closed','On Hold'].includes(l.workStatus)).length;
+ let closed=vis.filter(l=>l.workStatus=='Project Closed').length;
+ let pay=vis.reduce((s,l)=>s+Math.max(0,(+l.price||0)-(+l.subsidy||0)-(+l.advance||0)),0);
+ $('dTotal').textContent=vis.length;$('dRun').textContent=run;$('dClosed').textContent=closed;
+ $('dPay').textContent='₹'+pay.toLocaleString('en-IN');
+ let nw=vis.filter(l=>!l.workStatus||l.workStatus=='Lead Received').length;
+ $('dPipe').innerHTML=`New ${nw} → Running ${run} → Closed ${closed}`;
+ let today=new Date().toISOString().slice(0,10);
+ let fu=vis.filter(l=>l.follow&&l.follow<=today&&l.workStatus!='Project Closed').length;
+ let hold=vis.filter(l=>l.workStatus=='On Hold').length;
+ $('dAttn').innerHTML=`🔴 Dhyan Do<br>📞 Follow-up due: ${fu} &nbsp; ⏸️ On Hold: ${hold}`}
+function showScr(s){$('dash').style.display=s=='home'?'block':'none';
+ document.querySelectorAll('.scr').forEach(c=>c.style.display=c.dataset.scr.split(' ').includes(s)?'block':'none');
+ if(s=='home')refreshDash();window.scrollTo(0,0)}
 function exportExcel(){let vis=leads.filter(visible).map(l=>({...l,history:JSON.stringify(l.history||[]),docs:JSON.stringify(l.docs||{})}));
- let ws=XLSX.utils.json_to_sheet(vis);let wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Clients');XLSX.writeFile(wb,'Kshitij-Solar-Clients.xlsx');}
-fillMasters();render();
+ let ws=XLSX.utils.json_to_sheet(vis);let wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Clients');
+ XLSX.writeFile(wb,'Kshitij-Solar-Clients.xlsx')}
+function importExcel(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();
+ r.onload=x=>{let wb=XLSX.read(x.target.result);let rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]);
+  rows.forEach(row=>{try{row.docs=JSON.parse(row.docs||'{}')}catch(_){row.docs={}}
+   try{row.history=JSON.parse(row.history||'[]')}catch(_){row.history=[]}
+   let i=leads.findIndex(l=>l.account==row.account);if(i>=0)leads[i]=row;else leads.push(row)});
+  save();render();alert('Import complete: '+rows.length+' clients')};r.readAsArrayBuffer(f)}
+fillMasters();if(session)start();else showScr('home');
 </script></body></html>
