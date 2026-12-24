@@ -6,46 +6,57 @@
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}
 body{margin:0;background:#FFF8E1;padding-bottom:90px;color:#263238}
-header{background:#1B5E20;color:#fff;padding:14px;display:flex;gap:12px;align-items:center;position:sticky;top:0;z-index:50}
+header{background:#E65100;color:#fff;padding:14px;display:flex;gap:12px;align-items:center;position:sticky;top:0;z-index:50}
 header img{width:46px;height:46px;object-fit:contain;background:#fff;border-radius:12px;padding:4px}
 .card{background:#fff;margin:12px;padding:16px;border-radius:18px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
 input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1.5px solid #ddd;border-radius:12px;font-size:15px}
 button{background:#F9A825;color:#fff;border:0;padding:12px 16px;border-radius:12px;font-weight:700;cursor:pointer;width:100%;margin:6px 0}
-.ghost{background:#fff;color:#1B5E20;border:1.5px solid #1B5E20}
+.ghost{background:#fff;color:#E65100;border:1.5px solid #E65100}
 .row{display:flex;gap:8px}.row>*{flex:1}
 .chk{display:block;padding:7px 0}
 .dgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.dcard{background:#fff;border-radius:16px;padding:16px;box-shadow:0 4px 14px rgba(0,0,0,.08);text-align:center}
-.dnum{font-size:26px;font-weight:800;color:#1B5E20}.dlab{font-size:12px;opacity:.7}
-.pipe,.attn{background:#fff;border-radius:16px;padding:14px;box-shadow:0 4px 14px rgba(0,0,0,.08);text-align:center;font-weight:700;margin-top:10px;line-height:1.8}
+.dcard{border-radius:16px;padding:18px;box-shadow:0 6px 16px rgba(0,0,0,.15);text-align:center;cursor:pointer;color:#fff}
+.dnum{font-size:27px;font-weight:800;color:#fff}.dlab{font-size:13px;font-weight:700}
+.pipe,.attn{background:#fff;border-radius:16px;padding:14px;box-shadow:0 4px 14px rgba(0,0,0,.08);text-align:center;font-weight:700;margin-top:10px;line-height:1.9}
+.pipe span,.attn span{cursor:pointer}
 #bnav{position:fixed;left:0;right:0;bottom:0;background:#fff;display:flex;justify-content:space-around;align-items:center;padding:8px 4px;box-shadow:0 -4px 18px rgba(0,0,0,.14);z-index:99}
 #bnav button{background:none;color:#263238;width:auto;flex:1;margin:0;font-size:12px}
 #bnav .plus{flex:0 0 58px;width:58px;height:58px;border-radius:50%;background:#F9A825;color:#fff;font-size:30px;margin-top:-28px;box-shadow:0 6px 16px rgba(0,0,0,.25)}
-.badge{display:inline-block;background:#E8F5E9;color:#1B5E20;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700}
+.badge{display:inline-block;background:#FFF3E0;color:#E65100;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700}
 .small{font-size:13px;opacity:.8;line-height:1.6}
 #login{position:fixed;inset:0;background:#FFF8E1;z-index:200;display:flex;align-items:center;justify-content:center;padding:20px}
 .tab{display:inline-block;width:auto;padding:9px 14px;margin:4px;background:#eee;color:#333}
-.tab.on{background:#1B5E20;color:#fff}
+.tab.on{background:#E65100;color:#fff}
 </style></head><body>
 
 <div id="login"><div class="card" style="width:100%;max-width:380px;text-align:center">
 <img src="logo.jpg" style="width:90px;height:90px;object-fit:contain" onerror="this.outerHTML='<div style=font-size:52px>☀️</div>'">
 <h2>Kshitij Solar</h2>
 <select id="role"><option>Admin</option><option>Office</option><option>Team</option></select>
-<input id="userName" placeholder="Your Name (Team ke liye zaroori)">
-<input id="pin" type="password" inputmode="numeric" placeholder="PIN (Admin 1234 / Office 2222)">
+<input id="userName" placeholder="Your Name">
+<input id="pin" type="password" inputmode="numeric" placeholder="PIN" autocomplete="off">
 <button onclick="doLogin()">Login</button></div></div>
 
 <header><img src="logo.jpg" onerror="this.outerHTML='<div style=font-size:30px>☀️</div>'">
-<div><b>Kshitij Solar CRM</b><div id="who" class="small" style="color:#fff"></div></div></header>
+<div><b>Kshitij Solar CRM</b><div id="who" class="small" style="color:#fff"></div></div>
+<button id="switchBtn" onclick="switchRole()" style="display:none;width:auto;margin:0 0 0 auto;background:#fff;color:#E65100;padding:9px 13px">⇄ Switch</button>
+<button onclick="goHome()" style="width:auto;margin:0;background:#fff;color:#E65100;padding:9px 13px">🏠</button></header>
 
 <div id="dash" style="padding:12px">
 <div class="dgrid">
-<div class="dcard"><div class="dnum" id="dTotal">0</div><div class="dlab">Total Clients</div></div>
-<div class="dcard"><div class="dnum" id="dRun">0</div><div class="dlab">Site Running</div></div>
-<div class="dcard"><div class="dnum" id="dClosed">0</div><div class="dlab">Project Closed</div></div>
-<div class="dcard"><div class="dnum" id="dPay">₹0</div><div class="dlab">Payment Baki</div></div>
-</div><div class="pipe" id="dPipe"></div><div class="attn" id="dAttn"></div></div>
+<div class="dcard" style="background:linear-gradient(135deg,#42A5F5,#1565C0)" onclick="workTab='All';render();showScr('clients')"><div class="dnum" id="dTotal">0</div><div class="dlab">👥 Total Clients</div></div>
+<div class="dcard" style="background:linear-gradient(135deg,#FFA726,#E65100)" onclick="workTab='All';render();showScr('work')"><div class="dnum" id="dRun">0</div><div class="dlab">🛠️ Site Running</div></div>
+<div class="dcard" style="background:linear-gradient(135deg,#66BB6A,#2E7D32)" onclick="workTab='Project Closed';render();showScr('work')"><div class="dnum" id="dClosed">0</div><div class="dlab">✅ Project Closed</div></div>
+<div class="dcard" style="background:linear-gradient(135deg,#AB47BC,#6A1B9A)" onclick="showScr('clients')"><div class="dnum" id="dPay">₹0</div><div class="dlab">💰 Payment Baki</div></div>
+</div>
+<div class="pipe" id="dPipe"></div>
+<div class="attn" id="dAttn"></div>
+<div class="dgrid" style="margin-top:10px">
+<button onclick="showScr('add')">➕ Add Client</button>
+<button class="ghost" onclick="showScr('clients')">🔍 Search</button>
+<button class="ghost" onclick="showScr('more')">⚙️ Masters</button>
+<button class="ghost" onclick="exportExcel()">📥 Excel</button>
+</div></div>
 
 <div class="card scr" data-scr="add" id="addCard"><h3>➕ Add / Edit Client</h3>
 <div class="row"><input id="fAccount" placeholder="Account Number *"><input id="fMeter" placeholder="Meter No"></div>
@@ -67,11 +78,13 @@ button{background:#F9A825;color:#fff;border:0;padding:12px 16px;border-radius:12
 <textarea id="fRemark" placeholder="Remark"></textarea>
 <h4>📄 Documents</h4><div id="docChecks"></div>
 <button onclick="saveClient()">💾 Save Client</button>
-<button class="ghost" onclick="clearForm()">Clear Form</button></div>
+<button class="ghost" onclick="clearForm()">Clear Form</button>
+<button class="ghost" onclick="goHome()">⬅ Back to Dashboard</button></div>
 
 <div class="card scr" data-scr="clients work"><h3>👥 Clients / Work</h3>
 <input id="q" placeholder="Search Account / Name / Mobile / Village" oninput="render()">
-<div id="tabs"></div><div id="list"></div></div>
+<div id="tabs"></div><div id="list"></div>
+<button class="ghost" onclick="goHome()">⬅ Back to Dashboard</button></div>
 
 <div class="card scr" data-scr="more" id="masterCard"><h3>⚙️ Master Manager</h3>
 <select id="masterType" onchange="renderMasterList()">
@@ -86,10 +99,11 @@ button{background:#F9A825;color:#fff;border:0;padding:12px 16px;border-radius:12
 <button onclick="exportExcel()">Export Excel</button>
 <input type="file" id="imp" accept=".xlsx,.xls" onchange="importExcel(event)">
 <button class="ghost" onclick="location.reload()">🔄 Refresh / Sync</button>
-<button class="ghost" onclick="localStorage.removeItem('k_session');location.reload()">Logout</button></div>
+<button class="ghost" onclick="localStorage.removeItem('k_session');location.reload()">Logout</button>
+<button class="ghost" onclick="goHome()">⬅ Back to Dashboard</button></div>
 
 <div id="bnav">
-<button onclick="showScr('home')">🏠<br>Home</button>
+<button onclick="goHome()">🏠<br>Home</button>
 <button onclick="showScr('clients')">👥<br>Clients</button>
 <button class="plus" onclick="showScr('add')">+</button>
 <button onclick="showScr('work')">🛠️<br>Work</button>
@@ -101,7 +115,7 @@ const WORK_STATUS=["Lead Received","Survey Pending","Survey Done","Material Disp
 let leads=JSON.parse(localStorage.getItem('k_leads')||'[]');
 let masters=JSON.parse(localStorage.getItem('k_masters')||'{}');
 let session=JSON.parse(localStorage.getItem('k_session')||'null');
-let workTab='All';
+let realAdmin=false, workTab='All';
 const DEF={panels:["Waaree","Adani","Vikram Solar","Tata Power Solar","Goldi Solar","Saatvik","Other"],
 inverters:["Growatt","Sungrow","GoodWe","Havells","Polycab","Other"],
 structures:["GI Structure","Aluminium","Elevated","Ground Mount","Shed / Tin Roof"],
@@ -113,12 +127,24 @@ Object.keys(DEF).forEach(k=>{masters[k]=masters[k]||[];DEF[k].forEach(x=>{if(!ma
 const FIELD={panels:'panel',inverters:'inverter',structures:'struct',watts:'watt',sizes:'size',invTypes:'invType',interests:'interest'};
 function save(){localStorage.setItem('k_leads',JSON.stringify(leads));localStorage.setItem('k_masters',JSON.stringify(masters))}
 function doLogin(){let r=v('role'),n=v('userName')||r,p=v('pin');
- if(r=='Admin'&&p!='1234')return alert('Wrong Admin PIN');
- if(r=='Office'&&p!='2222')return alert('Wrong Office PIN');
+ if(r=='Admin'&&p!='1234')return alert('Wrong PIN');
+ if(r=='Office'&&p!='2222')return alert('Wrong PIN');
  if(r=='Team'&&!v('userName'))return alert('Team name likho');
- session={role:r,name:n};localStorage.setItem('k_session',JSON.stringify(session));start()}
-function start(){if(!session)return;$('login').style.display='none';$('who').textContent=session.name+' • '+session.role;
- $('masterCard').style.display=session.role=='Admin'?'':'none';fillMasters();render();showScr('home')}
+ realAdmin=(r=='Admin');
+ session={role:r,name:n};localStorage.setItem('k_session',JSON.stringify(session));$('pin').value='';start()}
+function switchRole(){if(!realAdmin&&session.role!='Admin')return;
+ let r=prompt('Kis view me jana hai? Admin / Office / Team');if(!r)return;r=r.trim();
+ if(!['Admin','Office','Team'].includes(r))return alert('Admin, Office ya Team likho');
+ let n=r=='Team'?prompt('Team ka naam likho'):(r=='Admin'?'Admin':session.name);
+ if(r=='Team'&&!n)return;realAdmin=true;
+ session={role:r,name:n};localStorage.setItem('k_session',JSON.stringify(session));start();
+ alert('Ab aap '+r+' view me ho')}
+function start(){if(!session)return;$('login').style.display='none';
+ $('who').textContent=session.name+' • '+session.role;
+ $('switchBtn').style.display=(realAdmin||session.role=='Admin')?'block':'none';
+ $('masterCard').style.display=session.role=='Admin'?'':'none';
+ fillMasters();render();showScr('home')}
+function goHome(){workTab='All';render();showScr('home')}
 function visible(l){return !session||session.role!='Team'||(l.team||'').toLowerCase()==session.name.toLowerCase()}
 function opts(id,a){$(id).innerHTML=a.map(x=>`<option>${x}</option>`).join('')}
 function fillMasters(){opts('fPanel',masters.panels);opts('fInv',masters.inverters);opts('fStruct',masters.structures);
@@ -181,14 +207,14 @@ function render(){let q=($('q')?v('q'):'').toLowerCase();
   <b>${l.name}</b> <span class="badge">${l.workStatus||'Lead Received'}</span>
   <div class="small">A/c: ${l.account} | ${l.mobile||''} | ${l.village||''}<br>
   ${l.size||''} ${l.panel||''} ${l.watt||''} | ${l.inverter||''}<br>
-  ${session.role=='Team'?'':'Price ₹'+(l.price||0)+' | Balance ₹'+bal+'<br>'}
+  ${session&&session.role=='Team'?'':'Price ₹'+(l.price||0)+' | Balance ₹'+bal+'<br>'}
   Docs: ${dc}/${masters.docs.length} | Team: ${l.team||'-'} | Follow-up: ${l.follow||'-'}</div>
   <select onchange="updateWork(${i},this)">${WORK_STATUS.map(s=>`<option ${s==l.workStatus?'selected':''}>${s}</option>`).join('')}</select>
   <div class="row"><button class="ghost" onclick="editLead(${i})">✏️ Edit</button>
   <button class="ghost" onclick="quotation(${i})">🧾 Quotation</button></div>
   <div class="row"><button class="ghost" onclick="location.href='tel:${l.mobile||''}'">📞 Call</button>
   <button class="ghost" onclick="window.open('https://wa.me/91${l.mobile||''}')">WhatsApp</button></div>
-  ${session.role=='Admin'?`<button style="background:#fff;color:#E53935;border:1.5px solid #E53935" onclick="delLead(${i})">Delete</button>`:''}
+  ${session&&session.role=='Admin'?`<button style="background:#fff;color:#E53935;border:1.5px solid #E53935" onclick="delLead(${i})">Delete</button>`:''}
   <div class="small">${(l.history||[]).slice(-3).map(h=>h.at+' • '+h.status+' • '+h.by).join('<br>')}</div></div>`}).join('')
   ||'<p class="small">Koi client nahi mila</p>';refreshDash()}
 function refreshDash(){let vis=leads.filter(visible);
@@ -198,11 +224,11 @@ function refreshDash(){let vis=leads.filter(visible);
  $('dTotal').textContent=vis.length;$('dRun').textContent=run;$('dClosed').textContent=closed;
  $('dPay').textContent='₹'+pay.toLocaleString('en-IN');
  let nw=vis.filter(l=>!l.workStatus||l.workStatus=='Lead Received').length;
- $('dPipe').innerHTML=`New ${nw} → Running ${run} → Closed ${closed}`;
+ $('dPipe').innerHTML=`<span onclick="workTab='Lead Received';render();showScr('work')">🆕 New ${nw}</span> → <span onclick="showScr('work')">🛠️ Running ${run}</span> → <span onclick="workTab='Project Closed';render();showScr('work')">✅ Closed ${closed}</span>`;
  let today=new Date().toISOString().slice(0,10);
  let fu=vis.filter(l=>l.follow&&l.follow<=today&&l.workStatus!='Project Closed').length;
  let hold=vis.filter(l=>l.workStatus=='On Hold').length;
- $('dAttn').innerHTML=`🔴 Dhyan Do<br>📞 Follow-up due: ${fu} &nbsp; ⏸️ On Hold: ${hold}`}
+ $('dAttn').innerHTML=`🔴 Dhyan Do<br><span onclick="showScr('clients')">📞 Follow-up due: <b>${fu}</b></span> &nbsp; <span onclick="workTab='On Hold';render();showScr('work')">⏸️ On Hold: <b>${hold}</b></span>`}
 function showScr(s){$('dash').style.display=s=='home'?'block':'none';
  document.querySelectorAll('.scr').forEach(c=>c.style.display=c.dataset.scr.split(' ').includes(s)?'block':'none');
  if(s=='home')refreshDash();window.scrollTo(0,0)}
@@ -215,5 +241,5 @@ function importExcel(e){let f=e.target.files[0];if(!f)return;let r=new FileReade
    try{row.history=JSON.parse(row.history||'[]')}catch(_){row.history=[]}
    let i=leads.findIndex(l=>l.account==row.account);if(i>=0)leads[i]=row;else leads.push(row)});
   save();render();alert('Import complete: '+rows.length+' clients')};r.readAsArrayBuffer(f)}
-fillMasters();if(session)start();else showScr('home');
+fillMasters();if(session){realAdmin=session.role=='Admin';start()}else showScr('home');
 </script></body></html>
